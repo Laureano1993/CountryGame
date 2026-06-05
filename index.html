@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CountryGame</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game">
+        <h1>Adivina el país</h1>
+        <p>¿Puedes saber qué país es según su bandera?</p>
+
+        <div class="board">
+            <div class="puntuacion">
+                <h3>Aciertos: </h3>
+                <p id="score"></p>
+            </div>
+            <div class="flag">
+                <img id="flag-img" src="" alt="flag">
+            </div>
+            <div class="choice">
+                <input type="text" id="input-country" placeholder="Escriba el país aquí...">
+                <button class="btn-ok">OK</button>
+            </div>
+        </div>
+    </div>
+    <div class="results">
+        <div class="results__body">
+            <h2>Juego Finalizado</h2>
+            <p>Has podido acertar consecutivamente <b id="result-num"></b> países.<br> ¿Crees que puedes hacerlo mejor la próxima?</p>
+            <button class="btn-reset">Jugar de Nuevo</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

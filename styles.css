@@ -1,0 +1,265 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght=0,14..32,100..900;1,14..32,100..900&display=swap');
+
+/* ==========================================
+   1. RESET & VARIABLES
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Paleta estilo Cyber-Dark */
+    --bg-main: #0b0f19;        /* Fondo general ultra oscuro */
+    --bg-card: #151f32;        /* Contenedor del tablero */
+    --bg-input: #1e293b;       /* Fondo del campo de texto */
+    --text-white: #f8fafc;     /* Blanco suave para no cansar la vista */
+    --text-muted: #64748b;    /* Gris para textos secundarios */
+    --accent: #38bdf8;         /* Celeste/azul eléctrico para destacar */
+    --success: #10b981;        /* Verde esmeralda para aciertos y botones */
+    --success-hover: #059669;  /* Verde más oscuro para el feedback visual */
+    
+    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+    --transition: all 0.25s ease;
+}
+
+/* ==========================================
+   2. ESTRUCTURA BASE
+   ========================================== */
+body {
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+.game {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: var(--text-white);
+
+    h1 {
+        font-size: 2.2rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 0.5rem;
+        /* Degradado sutil en el título para que quede pro */
+        background: linear-gradient(135deg, #fff 30%, var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    /* Estilicé el tag <p> que tenías suelto abajo del h1 */
+    p {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        margin-bottom: 2rem;
+    }
+}
+
+/* ==========================================
+   3. TABLERO & COMPONENTES
+   ========================================== */
+.board {
+    width: 100%;
+    max-width: 500px; /* Bajé un toque el max-width para que quede más compacto y estético */
+    background-color: var(--bg-card);
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.puntuacion {
+    display: flex;
+    align-items: center;      /* Los centra verticalmente en la misma línea */
+    justify-content: center;   /* Los centra horizontalmente */
+    margin: 0 auto 1.5rem auto;
+    background-color: rgba(56, 189, 248, 0.1); 
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    width: fit-content;
+    border: 1px solid rgba(56, 189, 248, 0.15);
+}
+
+/* Apuntamos directo al h3 y al p de adentro para matar sus márgenes por defecto */
+.puntuacion h3, 
+.puntuacion #score {
+    margin: 0;                /* Al eliminar los márgenes, ya no compiten por el espacio */
+    padding: 0;
+    line-height: 1;           /* Fuerza a que la caja de texto mida lo mismo que la letra */
+}
+
+.puntuacion h3 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--accent);
+    margin-right: .5rem;      /* El único espacio que queremos es hacia la derecha */
+}
+
+.puntuacion #score {
+    font-weight: 700;
+    color: var(--text-white);
+    font-size: 1rem;          /* Le damos un tamaño fijo inicial para cuando cargue el JS */
+}
+
+/* Contenedor de la Bandera */
+.flag {
+    width: 100%;
+    height: 200px;
+    border: 1px solid rgba(255, 255, 255, 0.08); /* Chau borde azul grueso, hola borde fino y elegante */
+    border-radius: 12px;
+    overflow: hidden; /* Clave para que la imagen respete las esquinas redondeadas del contenedor */
+    background-color: rgba(0, 0, 0, 0.2);
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.4);
+}
+
+#flag-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Cambié a cover (o podés usar contain si preferís ver la proporción real de la bandera) */
+}
+
+/* Zona de Input y Botón */
+.choice {
+    display: flex;
+    margin-top: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+    overflow: hidden; /* Hace que el input y botón hereden el redondeado */
+}
+
+#input-country, .btn-ok {
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    height: 48px; /* Un pelín más alto para mejor UX en móviles */
+}
+
+#input-country {
+    width: 75px;
+    flex-grow: 1; /* Ocupa el espacio dinámicamente */
+    padding-left: 1.2rem;
+    background-color: var(--bg-input);
+    color: var(--text-white);
+    border: 2px solid transparent;
+    outline: none;
+    transition: var(--transition);
+}
+
+#input-country:focus {
+    border-color: var(--accent); /* Se ilumina al hacer foco */
+}
+
+#input-country::placeholder {
+    color: #475569;
+}
+
+.btn-ok {
+    width: 25%;
+    font-weight: 700;
+    color: #0b0f19; /* Texto oscuro sobre fondo claro para máximo contraste */
+    background-color: var(--success);
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-ok:hover {
+    background-color: var(--success-hover);
+}
+
+.btn-ok:active {
+    transform: scale(0.97);
+}
+
+/* ==========================================
+   4. MODAL DE RESULTADOS
+   ========================================== */
+.results {
+    display: none; /* Cambiar a flex por JS */
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    position: fixed; /* Cambiado a fixed para asegurar que cubra toda la pantalla siempre */
+    top: 0;
+    left: 0;
+    background-color: rgba(11, 15, 25, 0.85);
+    backdrop-filter: blur(8px); /* Efecto esmerilado de fondo espectacular */
+    z-index: 100;
+}
+
+.results__body {
+    width: 90%;
+    max-width: 420px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    border-radius: 16px;
+    background-color: var(--bg-card); /* Ahora el modal también es oscuro */
+    color: var(--text-white);
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+
+    h2 {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--accent);
+    }
+
+    p {
+        margin: 1.5rem 0;
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+    }
+    
+    b {
+        color: var(--success);
+        font-size: 1.2rem;
+    }
+}
+
+.btn-reset {
+    width: 100%;
+    padding: 0.8rem 1.5rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-white);
+    background-color: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-reset:hover {
+    background-color: var(--text-white);
+    color: var(--bg-main);
+    border-color: var(--text-white);
+}
+
+/* ==========================================
+   5. RESPONSIVE (MEDIA QUERIES)
+   ========================================== */
+@media screen and (min-width: 425px) {
+    .flag {
+        height: 240px;
+    }
+}
+
+@media screen and (min-width: 768px) {
+    .flag {
+        height: 280px;
+    }
+}
